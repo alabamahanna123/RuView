@@ -863,16 +863,14 @@ static void process_frame(const edge_ring_slot_t *slot)
         send_feature_vector();  /* ADR-069: 48-byte feature vector at same 1 Hz cadence. */
         s_last_vitals_send_us = now_us;
 
-        if ((s_frame_count % 200) == 0) {
-            ESP_LOGI(TAG, "Vitals: br=%.1f hr=%.1f motion=%.4f pres=%s "
-                     "fall=%s persons=%u frames=%lu drops=%lu",
-                     s_breathing_bpm, s_heartrate_bpm, s_motion_energy,
-                     s_presence_detected ? "YES" : "no",
-                     s_fall_detected ? "YES" : "no",
-                     (unsigned)s_latest_pkt.n_persons,
-                     (unsigned long)s_frame_count,
-                     (unsigned long)s_ring_drops);
-        }
+        ESP_LOGI(TAG, "Vitals: br=%.1f hr=%.1f motion=%.4f pres=%s "
+                 "fall=%s persons=%u frames=%lu drops=%lu",
+                 s_breathing_bpm, s_heartrate_bpm, s_motion_energy,
+                 s_presence_detected ? "YES" : "no",
+                 s_fall_detected ? "YES" : "no",
+                 (unsigned)s_latest_pkt.n_persons,
+                 (unsigned long)s_frame_count,
+                 (unsigned long)s_ring_drops);
     }
 
     /* --- Step 14 (ADR-040): Dispatch to WASM modules --- */
