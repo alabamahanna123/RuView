@@ -513,10 +513,44 @@ Verify the plugin structure: `bash plugins/ruview/scripts/smoke.sh`. Full detail
 
 ---
 
+## 💤 Sleep Monitor
+
+A standalone, no-wearable overnight sleep monitoring application built on the same ESP32-S3 CSI pipeline. Place one sensor on your bedside table and get live breathing rate, heart rate, motion, and fall detection — all displayed on a local web dashboard with AI-powered overnight analysis via Claude.
+
+**No cloud. No subscription. No camera. Just a $9 ESP32 and WiFi physics.**
+
+| Feature | Detail |
+|---------|--------|
+| Breathing rate | Bandpass DSP, ±2 bpm, updates every ~1 s |
+| Heart rate | On-chip DSP, indicative, updates every ~1 s |
+| Motion & fall | RSSI delta + phase acceleration |
+| Dashboard | Live WebSocket charts, history survives page refresh |
+| AI analysis | Claude Haiku overnight report (AASM-grounded) — one click |
+| Hardware | ESP32-S3 8MB, ~$9 — single board, no extras needed |
+
+```bash
+# Flash pre-built firmware (see releases page for binaries)
+pip install esptool
+python -m esptool --chip esp32s3 --port COM5 --baud 460800 \
+  --before default-reset --after hard-reset write-flash \
+  --flash-mode dio --flash-freq 80m --flash-size 8MB \
+  0x0 bootloader.bin  0x8000 partition-table.bin \
+  0xf000 ota_data_initial.bin  0x20000 esp32-csi-node.bin
+
+# Install and run the dashboard
+pip install -r requirements-sleep-monitor.txt
+python sleep_monitor.py   # open http://127.0.0.1:8765
+```
+
+Full setup guide, sensor placement tips, troubleshooting, and Docker build instructions: **[docs/sleep-monitor.md](docs/sleep-monitor.md)**
+
+---
+
 ## 📖 Documentation
 
 | Document | Description |
 |----------|-------------|
+| [Sleep Monitor Guide](docs/sleep-monitor.md) | Standalone overnight sleep monitoring — hardware, setup, dashboard, AI analysis |
 | [User Guide](docs/user-guide.md) | Step-by-step guide: installation, first run, API usage, hardware setup, training |
 | [Build Guide](docs/build-guide.md) | Building from source (Rust and Python) |
 | [Claude Code / Codex Plugin](plugins/ruview/README.md) | The `ruview` plugin + marketplace — skills, `/ruview-*` commands, agents, and the Codex prompt mirror |

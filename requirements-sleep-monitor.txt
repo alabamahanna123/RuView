@@ -1,0 +1,6 @@
+aiohttp>=3.9
+numpy>=1.26
+scipy>=1.12
+pyserial>=3.5
+python-dotenv>=1.0
+anthropic>=0.49
